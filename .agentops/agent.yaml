@@ -1,0 +1,18 @@
+version: 1
+lookback_days: 7
+sources:
+  results_history:
+    enabled: true
+    path: .agentops/results
+    lookback_runs: 10
+  azure_monitor:
+    enabled: true
+    app_insights_resource_id: /subscriptions/4c7ae2e2-8d3e-4712-9b7d-04ccbdcc7e70/resourceGroups/rg-agentops-experimentation/providers/microsoft.insights/components/appi-agentops-tutorial-05080059
+  foundry_control:
+    enabled: true
+    project_endpoint_env: AZURE_AI_FOUNDRY_PROJECT_ENDPOINT
+checks:
+  latency:
+    p95_threshold_seconds: 10.0
+  errors:
+    rate_threshold: 0.05
